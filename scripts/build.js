@@ -441,57 +441,76 @@ const SOCIAL = [
 
 const img = (id, alt) => `<img src="./assets/icons/${id}.svg" width="48" height="48" alt="${alt}" title="${alt}"/>`;
 
-// Capitalizes the first letter of every word (after spaces, brackets, dots).
-const titleCase = t => t.replace(/(^|[\s\[(.])(\p{Ll})/gu, (_, p, c) => p + c.toUpperCase());
-
 const ABOUT = [
-  'Software Engineer focado no ecossistema Java e em backend,',
-  'direto do Brasil.',
-  '',
-  'Construo APIs REST, microsserviços e tudo que envolve',
-  'modelagem de dados, arquitetura e boas práticas.',
-  '',
-  'Hoje mergulhando em Cloud, containers, automação de deploy',
-  'e orquestração: do commit até a produção.',
+  "Software Engineer Focado No Ecossistema Java E Em Backend,",
+  "Direto Do Brasil.",
+  "",
+  "Construo Microsserviços E Tudo Que Envolve",
+  "Modelagem De Dados, Arquitetura E Boas Práticas.",
+  "",
+  "Hoje Mergulhando Em Cloud, Containers, Automação De Deploy",
+  "E Orquestração: Do Commit Até A Produção.",
   `-@${USER}`,
 ];
 
 const FOCUS = [
-  'eduardo@lafaiety ~ % cat focus.log',
-  '[ main  ]  Java + Spring Boot',
-  '[ build ]  APIs REST & arquitetura de microsserviços',
-  '[ data  ]  Modelagem e persistência de dados',
-  '[ cloud ]  Docker · Kubernetes · AWS · Terraform',
-  '[ next  ]  Automação de deploy & orquestração',
+  "",
+  "Eduardo@Lafaiety ~ % Cat Focus.Log",
+  "",
+  "[ Main  ]  Java + Spring Boot",
+  "[ Build ]  Arquitetura De Microsserviços",
+  "[ Data  ]  Modelagem E Persistência De Dados",
+  "[ Cloud ]  Docker · Kubernetes · AWS · Terraform",
+  "[ Next  ]  Automação De Deploy & Orquestração",
 ];
 
-const README = `\`\`\`text
+const README = `# Eduardo Lafaiety
+
+**Engenheiro de software · Backend · Cloud**
+
+Desenvolvo microsserviços em Java com Spring Boot e trabalho com modelagem de dados. Atualmente, estudo automação de deploy na AWS e orquestração de contêineres com Kubernetes.
+
+## Tecnologias
+
+${STACK.map(([, name]) => `\`${name}\``).join(' · ')}
+
+## Contato
+
+${SOCIAL.map(([, label, href]) => `[${label}](${href})`).join(' · ')}
+
+<details>
+<summary>Ver perfil em estilo terminal</summary>
+
+\`\`\`text
 ${hero()}
 
-${box('~/about.txt', ABOUT.map(l => (l.startsWith('-@') ? l : titleCase(l))))}
+${box('~/About.Txt', ABOUT)}
 \`\`\`
 
-<img src="./assets/h-stack.svg" alt="01 STACK"/>
+<img src="./assets/h-stack.svg" alt="01 Stack"/>
 
 ${STACK.map(([id, alt]) => img(id, alt)).join('&nbsp;\n')}
 
-<img src="./assets/h-focus.svg" alt="02 NOW BUILDING"/>
+<img src="./assets/h-focus.svg" alt="02 Now Building"/>
 
 \`\`\`text
-${[FOCUS[0], ...FOCUS.slice(1).map(titleCase)].join('\n')}
+${FOCUS.join('\n')}
 \`\`\`
 
-<img src="./assets/h-contact.svg" alt="03 CONTACT"/>
+<img src="./assets/h-contact.svg" alt="03 Contact"/>
 
 ${SOCIAL.map(([id, alt, href]) => `<a href="${href}">${img(id, alt)}</a>`).join('&nbsp;\n')}
 
 \`\`\`text
-eduardo@lafaiety ~ % exit
+
+Eduardo@Lafaiety ~ % Exit
 Logout
-Saving Session...Completed.
+Saving Session Completed.
 
 [Process Completed]█
 \`\`\`
+
+</details>
 `;
 
 fs.mkdirSync(ICONS, { recursive: true });
