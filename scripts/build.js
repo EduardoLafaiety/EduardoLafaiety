@@ -1,4 +1,4 @@
-// Builds README.md + pixel-art assets (section headers, 1-bit icons, braille art).
+// Builds README.md + pixel-art assets (section headers and 1-bit icons).
 // Usage: node scripts/build.js
 const fs = require('fs');
 const path = require('path');
@@ -7,56 +7,6 @@ const ROOT = path.join(__dirname, '..');
 const ASSETS = path.join(ROOT, 'assets');
 const ICONS = path.join(ASSETS, 'icons');
 const USER = 'EduardoLafaiety';
-
-// ───────────────────────── ASCII name (figlet "Roman") ─────────────────────────
-const NAME = [
-  "oooooooooooo       .o8                                       .o8            ",
-  "`888'     `8      \"888                                      \"888            ",
-  " 888          .oooo888  oooo  oooo   .oooo.   oooo d8b  .oooo888   .ooooo.  ",
-  " 888oooo8    d88' `888  `888  `888  `P  )88b  `888\"\"8P d88' `888  d88' `88b ",
-  " 888    \"    888   888   888   888   .oP\"888   888     888   888  888   888 ",
-  " 888       o 888   888   888   888  d8(  888   888     888   888  888   888 ",
-  "o888ooooood8 `Y8bod88P\"  `V88V\"V8P' `Y888\"\"8o d888b    `Y8bod88P\" `Y8bod8P' "
-];
-
-// ───────────────────────── braille art: </> ─────────────────────────
-function codeBraille() {
-  const W = 60, H = 60, R = 4;
-  // Thick strokes as capsules (segment + radius).
-  const strokes = [
-    [[14, 12], [4, 30]], [[4, 30], [14, 48]],    // <
-    [[35, 6], [25, 54]],                         // /
-    [[45, 12], [55, 30]], [[55, 30], [45, 48]],  // >
-  ];
-  const dist = (px, py, [ax, ay], [bx, by]) => {
-    const dx = bx - ax, dy = by - ay;
-    const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
-    return Math.hypot(px - ax - t * dx, py - ay - t * dy);
-  };
-  const inside = (x, y) => x >= 0 && y >= 0 && x < W && y < H && strokes.some(([a, b]) => dist(x, y, a, b) <= R);
-  // Outline + dotted fill, same look as the rest of the art.
-  const on = (x, y) => {
-    if (!inside(x, y)) return false;
-    const edge = !inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) || !inside(x, y + 1);
-    return edge || (x % 2 === 0 && y % 2 === 0);
-  };
-
-  const bits = [[0x01, 0x08], [0x02, 0x10], [0x04, 0x20], [0x40, 0x80]];
-  const lines = [];
-  for (let cy = 0; cy < H; cy += 4) {
-    let line = '';
-    for (let cx = 0; cx < W; cx += 2) {
-      let b = 0;
-      for (let dy = 0; dy < 4; dy++) for (let dx = 0; dx < 2; dx++)
-        if (on(cx + dx, cy + dy)) b |= bits[dy][dx];
-      line += String.fromCharCode(0x2800 + b);
-    }
-    lines.push(line.replace(/\u2800+$/, ''));
-  }
-  while (!lines[0]) lines.shift();
-  while (!lines[lines.length - 1]) lines.pop();
-  return lines;
-}
 
 // ───────────────────────── 5x7 pixel font for headers ─────────────────────────
 const FONT = {
@@ -403,31 +353,6 @@ function icon(rows) {
 }
 
 // ───────────────────────── README ─────────────────────────
-function box(title, body, inner = 66) {
-  const line = (s = '') => `| ${s.padEnd(inner - 2)} |`;
-  const t = '(x) (-) (+)';
-  const titleRow = t + title.padStart(Math.floor((inner - 2) / 2 + title.length / 2) - t.length);
-  return [
-    '.' + '-'.repeat(inner) + '.',
-    line(titleRow),
-    '|' + '-'.repeat(inner) + '|',
-    line(),
-    ...body.map(line),
-    line(),
-    "'" + '-'.repeat(inner) + "'",
-  ].join('\n');
-}
-
-function hero() {
-  const art = codeBraille();
-  const nameTop = Math.floor((art.length - NAME.length) / 2) + 1;
-  const w = NAME[0].length + 2;
-  return art.map((a, i) => {
-    const n = NAME[i - nameTop] ?? '';
-    return (n.padEnd(w) + a).replace(/\s+$/, '');
-  }).join('\n');
-}
-
 const STACK = [
   ['java', 'Java'], ['spring', 'Spring'], ['postgresql', 'PostgreSQL'], ['mysql', 'MySQL'],
   ['redis', 'Redis'], ['docker', 'Docker'], ['kubernetes', 'Kubernetes'], ['aws', 'AWS'],
@@ -439,59 +364,19 @@ const SOCIAL = [
   ['email', 'Email', 'mailto:deveducontato@gmail.com'],
 ];
 
-const img = (id, alt) => `<img src="./assets/icons/${id}.svg" width="48" height="48" alt="${alt}" title="${alt}"/>`;
+const README = `# Eduardo Lafaiety
 
-const ABOUT = [
-  "Software Engineer Focado No Ecossistema Java E Em Backend,",
-  "Direto Do Brasil.",
-  "",
-  "Construo Microsserviços E Tudo Que Envolve",
-  "Modelagem De Dados, Arquitetura E Boas Práticas.",
-  "",
-  "Hoje Mergulhando Em Cloud, Containers, Automação De Deploy",
-  "E Orquestração: Do Commit Até A Produção.",
-  `-@${USER}`,
-];
+**Engenheiro de software · Backend · Cloud**
 
-const FOCUS = [
-  "",
-  "Eduardo@Lafaiety ~ % Cat Focus.Log",
-  "",
-  "[ Main  ]  Java + Spring Boot",
-  "[ Build ]  Arquitetura De Microsserviços",
-  "[ Data  ]  Modelagem E Persistência De Dados",
-  "[ Cloud ]  Docker · Kubernetes · AWS · Terraform",
-  "[ Next  ]  Automação De Deploy & Orquestração",
-];
+Desenvolvo microsserviços em Java com Spring Boot e trabalho com modelagem de dados. Atualmente, estudo automação de deploy na AWS e orquestração de contêineres com Kubernetes.
 
-const README = `\`\`\`text
-${hero()}
+## Tecnologias
 
-${box('~/About.Txt', ABOUT)}
-\`\`\`
+${STACK.map(([, name]) => `\`${name}\``).join(' · ')}
 
-<img src="./assets/h-stack.svg" alt="01 Stack"/>
+## Contato
 
-${STACK.map(([id, alt]) => img(id, alt)).join('&nbsp;\n')}
-
-<img src="./assets/h-focus.svg" alt="02 Now Building"/>
-
-\`\`\`text
-${FOCUS.join('\n')}
-\`\`\`
-
-<img src="./assets/h-contact.svg" alt="03 Contact"/>
-
-${SOCIAL.map(([id, alt, href]) => `<a href="${href}">${img(id, alt)}</a>`).join('&nbsp;\n')}
-
-\`\`\`text
-
-Eduardo@Lafaiety ~ % Exit
-Logout
-Saving Session Completed.
-
-[Process Completed]█
-\`\`\`
+${SOCIAL.map(([, label, href]) => `[${label}](${href})`).join(' · ')}
 `;
 
 fs.mkdirSync(ICONS, { recursive: true });
