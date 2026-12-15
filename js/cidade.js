@@ -11,7 +11,7 @@
   const keys=new Set(), directions={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down'};
   const prefersStill=matchMedia('(prefers-reduced-motion: reduce)');
   const spots=blocks.filter(b=>b.id!=null);
-  const title=b=>b.id===4?'Garagem':projects[b.id].title;
+  const title=b=>b.id==='garagem'?'Garagem':projects[b.id].title;
   const padButtons=[...document.querySelectorAll('.pad button')];
   let free=false, paused=prefersStill.matches, dirty=true, route=null, nearby=null;
   let w,h,z,originX,originY,portrait,t=0,scrollPos=0,tripLength=1;
@@ -95,7 +95,7 @@
   function openStop(b) {
     if(!b)return;
     endRoute();clearKeys();
-    if(b.id===4){exit(true);return}
+    if(b.id==='garagem'){exit(true);return}
     Galeria.open(b.id);
   }
   function clearKeys(){

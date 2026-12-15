@@ -16,38 +16,17 @@
       ]
     },
     {
-      id: 'kato',
-      title: 'KATO14',
-      tags: 'JavaScript · WebGL',
-      summary: 'Uma coleção interativa de adesivos das 16 equipes de Katowice 2014.',
-      info: 'Organizei a história das 16 equipes do torneio de Counter-Strike em 48 cenas. Ao girar o adesivo, a luz revela as diferenças entre os acabamentos Holo, Gold e Foil. A rolagem leva da arte de cada equipe à sua trajetória no campeonato.',
-      slides: [
-        ['iBUYPOWER', 'Adesivo da iBUYPOWER com uma pantera vermelha sobre uma parede grafitada.'],
-        ['Titan', 'Adesivo azul da equipe francesa Titan com acabamento holográfico.'],
-        ['História da Titan', 'Relato da fase de grupos ao lado do adesivo da Titan visto de outro ângulo.']
-      ]
-    },
-    {
-      id: 'traco',
-      title: 'Banco Traço',
-      tags: 'Direção de arte · Conceito',
-      summary: 'Um estudo visual que acompanha um Pix até uma meta de viagem.',
-      info: 'Desenhei a sequência de cinco cenas para um banco fictício. Um traço verde sai do chip, sublinha o saldo e ganha volume até virar o caminho da viagem. A última cena mostra quanto falta para atingir a meta.',
-      slides: [
-        ['Do Pix ao plano', 'Cartão metálico com uma gravura verde e um traço que sai do chip em direção ao título.'],
-        ['Sequência visual', 'Quatro cenas com o saldo, detalhes do cartão, o progresso da viagem e o valor que falta.']
-      ]
-    },
-    {
       id: 'basquete',
       title: 'Basketball Practice',
-      tags: 'React · PWA',
-      summary: 'Um aplicativo para montar a semana de treinos e acompanhar a evolução na quadra.',
-      info: 'No Basketball Practice, a pessoa escolhe o nível e os dias disponíveis, monta a rotina e registra cada sessão. Os programas trabalham fundamentos como arremesso, drible e defesa. O painel de conquistas mostra quantos treinos faltam para ganhar a próxima medalha.',
+      tags: 'React · TypeScript · Node.js',
+      summary: 'Plataforma por assinatura para treinos de basquete com demonstrações em 3D.',
+      info: 'Criei o Basketball Practice para quem treina por conta própria. Você pode filtrar os exercícios por nível, montar a semana e estudar cada movimento em 2D ou 3D. Em “Jogue como”, dá para praticar jogadas inspiradas em atletas como Stephen Curry. Depois do treino, é só registrar acertos e tentativas para acompanhar a evolução.',
+      url: 'https://basketballpractice.com.br/',
       slides: [
-        ['Minha semana', 'Jogador de basquete em uma quadra ao lado do calendário semanal e dos treinos por nível.'],
-        ['Programas', 'Programas de treino com filtros de nível e opções de arremesso, drible e defesa.'],
-        ['Conquistas', 'Painel de conquistas com medalhas e barras que mostram o progresso das sessões.']
+        ['Apresentação', 'Página inicial do Basketball Practice com uma bola de basquete iluminada por um arco de cores e acesso ao treino grátis.'],
+        ['Biblioteca de treinos', 'Quadra em perspectiva e filtros para escolher exercícios por nível e fundamento.'],
+        ['Demonstração em 3D', 'Atleta demonstrando um drible na quadra, com controles de câmera, cronômetro e registro de acertos e tentativas.'],
+        ['Jogue como', 'Seleção de jogadores por posição, com Luka Dončić em destaque e o diagrama de uma jogada.']
       ]
     }
   ];
@@ -79,8 +58,7 @@
   updateScore();
 
   function imagePath(project, index) {
-    const extension = project.id === 'kato' ? 'jpg' : 'webp';
-    return `assets/obras/${project.id}-${index + 1}.${extension}`;
+    return `assets/obras/${project.id}-${index + 1}.webp?v=2`;
   }
 
   function showSlide(index) {

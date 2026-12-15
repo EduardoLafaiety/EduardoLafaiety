@@ -47,12 +47,12 @@
   const W=270,H=174,S=96,dx=W+S,dy=H+S,K=S/2;
   const blocks=[
     {i:-1,j:-1,tile:0,id:0,x:-180,y:-25},{i:0,j:-1,tile:1,id:1,x:143,y:-25},
-    {i:-1,j:0,tile:2,id:2,x:-192,y:245},{i:0,j:0,tile:3,id:3,x:183,y:245},
+    {i:-1,j:0,tile:2},{i:0,j:0,tile:3},
     {i:-1,j:-2,tile:4},{i:0,j:-2,tile:5},{i:-1,j:-3,tile:6},
-    {i:0,j:-3,tile:7,id:4,x:140,y:-565}
+    {i:0,j:-3,tile:7,id:'garagem',x:140,y:-565}
   ];
   const atlas=[new Image(),new Image()];
-  atlas[0].src='assets/bairros.webp';atlas[1].src='assets/garagem.webp';
+  atlas[0].src='assets/bairros.webp?v=2';atlas[1].src='assets/garagem.webp';
   function tile(ctx,n,x,y,w,h) {
     const a=atlas[n>>2], p=n%4;
     if(!a.naturalWidth) return;
@@ -339,7 +339,7 @@
     }
     if(driving)for(const b of blocks){
       if(b.id==null||!visible(b.x,b.y)||hypot(b.x-player.x,b.y-player.y)<38)continue;
-      flag(ctx,b.x,b.y-22+sin(t*3+b.id)*2,b.id===4?'G':b.id+1,visited.has(b.id)?'#6bf5ca':'#f9f6e8');
+      flag(ctx,b.x,b.y-22+sin(t*3+b.tile)*2,b.id==='garagem'?'G':b.id+1,visited.has(b.id)?'#6bf5ca':'#f9f6e8');
     }
     paintCar(ctx,player.x,player.y,player.angle,0,player.fast);
     flag(ctx,player.x,player.y-34+sin(t*3)*2,'P1');

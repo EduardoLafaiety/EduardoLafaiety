@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0c0d0b">
-  <title>Eduardo Lafaiety — Engenheiro de software</title>
-  <meta name="description" content="Conheça o portfólio de Eduardo Lafaiety, engenheiro de software em São Paulo. Dirija por uma cidade em pixel art e visite quatro projetos de tecnologia e design.">
+  <title>Eduardo Lafaiety — Full Stack &amp; AI Engineer</title>
+  <meta name="description" content="Conheça a trajetória de Eduardo Lopes, Full Stack &amp; AI Engineer, e explore o FinTrack e o Basketball Practice em uma São Paulo feita de pixel art.">
   <link rel="icon" href="assets/el.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="assets/dm-sans.woff2" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/bairros.webp" as="image">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="assets/bairros.webp?v=2" as="image">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="js/som.js" defer></script>
-  <script src="js/arte.js" defer></script>
-  <script src="js/projetos.js" defer></script>
-  <script src="js/cidade.js" defer></script>
+  <script src="js/arte.js?v=2" defer></script>
+  <script src="js/projetos.js?v=2" defer></script>
+  <script src="js/cidade.js?v=2" defer></script>
   <script src="js/site.js" defer></script>
 </head>
 <body>
@@ -70,7 +70,7 @@
             <p class="touch-hint">Use as setas ou toque em uma fachada.</p>
           </div>
           <button id="enter" class="btn green" hidden></button>
-          <div class="score"><span>Visitados</span> <strong id="score">0/4</strong></div>
+          <div class="score"><span>Visitados</span> <strong id="score">0/2</strong></div>
         </section>
       </div>
       <div id="passagem">
@@ -78,8 +78,8 @@
           <div class="intro-text">
             <p class="location"><svg><use href="#pin"/></svg>São Paulo, SP</p>
             <h1 aria-label="Eduardo Lafaiety"><span data-pixel>Eduardo</span><span data-pixel>Lafaiety</span></h1>
-            <h2>Engenheiro de software</h2>
-            <p class="intro-copy">Crio sistemas em Java e experiências interativas para a web.</p>
+            <h2 lang="en">Full Stack &amp; AI Engineer</h2>
+            <p class="intro-copy">Desenvolvo aplicações web com Python, TypeScript e inteligência artificial.</p>
             <div class="actions">
               <a href="#projetos" class="btn green"><svg><use href="#grid"/></svg>Ver projetos</a>
               <button class="btn outline explore"><svg><use href="#pad"/></svg>Explorar SP</button>
@@ -91,9 +91,22 @@
           <div class="bio">
             <p class="location"><svg><use href="#pin"/></svg>Av. Paulista</p>
             <h2 data-pixel>Sobre mim</h2>
-            <p>Sou Eduardo Lafaiety, engenheiro de software em São Paulo. Trabalho com microsserviços em Java, Spring Boot e modelagem de dados.</p>
-            <p>Gosto de levar o código para perto dos meus interesses. No Basketball Practice, isso virou uma forma de planejar treinos. No KATO14, uma coleção que dá para girar e examinar sob a luz.</p>
-            <p>Também estudo como automatizar a publicação de aplicações na AWS e gerenciar contêineres com Kubernetes.</p>
+            <p class="bio-intro">Olá! Meu nome é <strong>Eduardo Lopes</strong> e sou <strong lang="en">Full Stack &amp; AI Engineer</strong>.</p>
+            <p>Busco minha primeira oportunidade efetiva em tecnologia. Quero unir minha experiência comercial ao desenvolvimento de produtos que resolvam problemas reais dos usuários, aprender com profissionais experientes e contribuir para o crescimento da equipe.</p>
+            <h3>Tecnologias</h3>
+            <p>Desenvolvo aplicações com <strong>Python, SQL, FastAPI, TypeScript, React e Next.js</strong>. No dia a dia, uso Git, GitHub, Docker e testes automatizados.</p>
+            <p>Em inteligência artificial, estudo LLMs, RAG, agentes de IA e machine learning. Também conheço os fundamentos de computação em nuvem, segurança e System Design.</p>
+            <h3>Minha trajetória</h3>
+            <dl class="journey">
+              <dt>Basketball Practice</dt>
+              <dd>Desenvolvi uma plataforma por assinatura para treinos de basquete. Acompanhei o produto desde a ideia inicial até a comercialização e sigo aprimorando a experiência de quem treina.</dd>
+              <dt>Djali Mentoria</dt>
+              <dd>Integrei a primeira equipe de desenvolvimento dessa plataforma de mentoria de carreira. Criei aplicações web com Python e Django e interfaces responsivas com HTML, CSS e Tailwind CSS. Usei Git e GitHub para versionar o código e trabalhei com serviços do Google Cloud Platform (GCP).</dd>
+              <dt>ColAI</dt>
+              <dd>Participei do curso de inteligência artificial e desenvolvimento de produtos promovido pela ONG Gerando Falcões em parceria com a Microsoft.</dd>
+              <dt>Nutrix Mix</dt>
+              <dd>Como representante de vendas, aprendi a ouvir cada cliente, entender suas dificuldades e negociar soluções adequadas ao seu perfil. O atendimento consultivo fortaleceu minha comunicação. A rotina comercial me ensinou a organizar o trabalho, definir prioridades e ser mais produtivo.</dd>
+            </dl>
             <div class="actions">
               <a class="btn green" href="#projetos">Ir à garagem<svg><use href="#arrow"/></svg></a>
               <a href="https://github.com/EduardoLafaiety" class="btn outline" target="_blank" rel="noopener">GitHub<svg><use href="#open"/></svg></a>
