@@ -13,9 +13,9 @@
   const spots=blocks.filter(b=>b.id!=null);
   const title=b=>b.id==='garagem'?'Garagem':projects[b.id].title;
   const padButtons=[...document.querySelectorAll('.pad button')];
-  let free=false, paused=prefersStill.matches, dirty=true, route=null, nearby=null;
-  let w,h,z,originX,originY,portrait,t=0,scrollPos=0,tripLength=1;
-  let previous,originalButton,landing=0,lastDraw=0,inView=true;
+  let free=false, paused=false, dirty=true, route=null, nearby=null;
+  let w,h,z,originX,originY,portrait,t=0;
+  let previous,originalButton,landing=0,lastDraw=0;
   const updatePause=()=>{
     const btn=$('pause-motion');
     btn.setAttribute('aria-pressed',String(paused));
@@ -34,32 +34,48 @@
     city.width=w;city.height=h;
     z=free?clamp(min(w/535,h/395),.92,2.6):portrait?min(w/358,h/686):min(w/822,h/448);
     // Mantém uma margem de cenário mesmo em janelas panorâmicas.
-    z=max(z,w/(free?710:1040),h/980);
-    tripLength=$('passagem').offsetHeight-stage.clientHeight*.74;
+    z=max(z,w/(free?710:1040),h/(portrait?720:900));
     dirty=true;
   }
   new ResizeObserver(resize).observe(stage);
   window.addEventListener('resize',resize);
-  new IntersectionObserver(([e])=>{inView=e.isIntersecting;dirty=true}).observe(stage);
   atlas.forEach(img=>img.addEventListener('load',()=>dirty=true));
-  addEventListener('scroll',()=>dirty=true,{passive:true});
   resize();
 
-  function scrollCamera(dt){
-    const target=clamp(scrollY/tripLength,0,1);
-    scrollPos=paused?target:scrollPos+(target-scrollPos)*(1-Math.exp(-dt*12));
-    if(abs(target-scrollPos)<.0004)scrollPos=target;
-    const distance=scrollPos*745;
-    const corner=clamp((distance-606)/45,0,1)*PI*.5;
-    player.x=23+28*(1-cos(corner))+max(0,distance-651);
-    player.y=96-min(distance,606)-28*sin(corner);
-    player.angle=corner;
+  // Circuito pela faixa da direita. Cada reta termina em um quarto de círculo
+  // tangente à próxima rua, inclusive na passagem de uma volta para a outra.
+  const lane=23, radius=25, arc=PI*radius/2;
+  const west=lane, east=dx-lane, north=-2*dy+lane, south=dy-lane;
+  const vertical=south-north-2*radius, horizontal=east-west-2*radius;
+  const circuit=[
+    {x:west,y:south-radius,length:vertical},
+    {x:west+radius,y:north,length:horizontal},
+    {x:east,y:north+radius,length:vertical},
+    {x:east-radius,y:south,length:horizontal}
+  ];
+  const lap=2*(vertical+horizontal)+4*arc;
+  let progress=south-radius-player.y;
+  function tour(dt){
+    progress=(progress+dt*(prefersStill.matches?36:64))%lap;
+    let distance=progress,side=0;
+    while(side<circuit.length-1&&distance>=circuit[side].length+arc){
+      distance-=circuit[side].length+arc;
+      side++;
+    }
+    const {x,y,length}=circuit[side], heading=side*PI/2;
+    const bend=max(0,distance-length)/radius;
+    const ahead=min(distance,length)+radius*sin(bend),right=radius*(1-cos(bend));
+    player.x=x+sin(heading)*ahead+cos(heading)*right;
+    player.y=y-cos(heading)*ahead+sin(heading)*right;
+    player.angle=heading+bend;
     player.fast=false;
-    const anchor=portrait?w*.33:w*.655;
-    const horizon=portrait?h*(h<630?.735:.712):h*.462;
-    originX=anchor-max(0,player.x-23)*z*.53;
-    originY=horizon+((96-player.y)*.97+scrollPos*4)*z;
-    if(portrait)originY=horizon+((96-player.y)*.94-10*scrollPos)*z;
+
+    // A câmera deixa espaço para o texto e nunca ultrapassa as bordas da cidade.
+    const across=(player.x-west)/(east-west), down=(player.y-north)/(south-north);
+    const focusX=portrait?.40+.32*across:.68+.16*across;
+    const focusY=portrait?.70+.11*down:.54+.13*down;
+    originX=clamp(w*focusX-player.x*z,w-2*dx*z,2*dx*z);
+    originY=clamp(h*focusY-player.y*z,h-2*dy*z,4*dy*z);
   }
 
   // O carro desliza ao longo do meio-fio. Nas esquinas, virar já no
@@ -167,13 +183,14 @@
   }
   function frame(now){
     requestAnimationFrame(frame);
-    if(document.hidden||(!inView&&!free)||map.open||$('detail').open){previous=now;return}
-    if(!dirty&&now-lastDraw<(free?14:32))return;
-    const dt=clamp((now-(previous??now-16))/1000,.001,.052);
+    if(document.hidden||(free&&(map.open||$('detail').open))||(!free&&paused&&!dirty)){
+      previous=now;return;
+    }
+    if(!dirty&&now-lastDraw<14)return;
+    const dt=clamp((now-(previous??now-16))/1000,0,.08);
     previous=lastDraw=now;
-    if(!dirty&&paused&&!route&&!keys.size)return;
     if(!paused)t+=dt;
-    if(free)driveCamera(dt);else scrollCamera(dt);
+    if(free)driveCamera(dt);else tour(paused?0:dt);
     render();
   }
   requestAnimationFrame(frame);
@@ -182,7 +199,7 @@
   function start(btn){
     originalButton=btn;
     free=true;landing=scrollY;city.style.cursor='';
-    player.x=23;player.y=96;player.angle=0;player.fast=false;
+    player.fast=false;
     document.body.classList.add('driving');
     outside.forEach(section=>section.inert=true);
     drive.hidden=false;$('exit').focus({preventScroll:true});
@@ -201,7 +218,7 @@
     }else{
       scrollTo({top:landing,behavior:'instant'});originalButton.focus({preventScroll:true});
     }
-    scrollPos=clamp(scrollY/tripLength,0,1);
+    tour(0);
   }
   document.querySelectorAll('.explore').forEach(btn=>btn.onclick=()=>start(btn));
   document.querySelectorAll('#topbar a').forEach(a=>a.addEventListener('click',()=>exit()));
