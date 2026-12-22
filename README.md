@@ -1,8 +1,8 @@
 # Eduardo Lafaiety
 
-**Engenheiro de software · Backend · Cloud**
+**Desenvolvedor Full Stack · Python · TypeScript**
 
-Desenvolvo APIs e aplicações web com foco em backend e modelagem de dados. Trabalho com Java e Spring Boot e já publiquei um produto por assinatura com Node.js, TypeScript e PostgreSQL. Atualmente, estudo automação de deploy na AWS e orquestração de contêineres com Kubernetes.
+Desenvolvo aplicações web de ponta a ponta, da interface e das APIs à modelagem de dados, aos testes e à publicação. No Basketball Practice, levei à produção uma plataforma por assinatura com React, Node.js e PostgreSQL.
 
 ## [Basketball Practice](https://basketballpractice.com.br/)
 
@@ -26,10 +26,11 @@ As capturas mostram a versão de demonstração com dados fictícios. Clique nas
 
 ## Tecnologias
 
-- **Backend e dados** · Java, Spring Boot, Node.js, Express, PostgreSQL, MySQL, Redis e Kafka
-- **Frontend** · TypeScript, React, Vite e Three.js
-- **Entrega e testes** · Docker, Linux, Git, GitHub Actions, Vitest e Playwright
-- **Em estudo** · AWS, Kubernetes e Terraform
+- **Frontend** · TypeScript, React, Next.js, Vite, HTML, CSS, Tailwind CSS e Three.js
+- **Backend** · Python, FastAPI, Django, Node.js, Express e APIs REST
+- **Banco de dados** · PostgreSQL e SQL
+- **Infraestrutura e entrega** · Docker, Git, GitHub Actions, Cloudflare Pages, Render e Neon
+- **Testes** · Vitest e Playwright
 
 ## Contato
 
