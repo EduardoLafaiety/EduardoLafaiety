@@ -1,12 +1,12 @@
 # Eduardo Lafaiety
 
-**Engenheiro de software · Backend · Cloud**
+**Desenvolvedor Full Stack**
 
-Desenvolvo microsserviços em Java com Spring Boot e trabalho com modelagem de dados. Atualmente, estudo automação de deploy na AWS e orquestração de contêineres com Kubernetes.
+Desenvolvo APIs com Python e FastAPI e interfaces com React e TypeScript. Também trabalho com modelagem de dados. Atualmente, estudo automação de deploy na AWS e orquestração de contêineres com Kubernetes.
 
 ## Tecnologias
 
-`Java` · `Spring` · `PostgreSQL` · `MySQL` · `Redis` · `Docker` · `Kubernetes` · `AWS` · `Terraform` · `Linux` · `Kafka` · `Git`
+`Python` · `FastAPI` · `React` · `TypeScript` · `PostgreSQL` · `MySQL` · `Redis` · `Docker` · `Kubernetes` · `AWS` · `Terraform` · `Linux` · `Kafka` · `Git`
 
 ## Contato
 

@@ -354,7 +354,8 @@ function icon(rows) {
 
 // ───────────────────────── README ─────────────────────────
 const STACK = [
-  ['java', 'Java'], ['spring', 'Spring'], ['postgresql', 'PostgreSQL'], ['mysql', 'MySQL'],
+  ['python', 'Python'], ['fastapi', 'FastAPI'], ['react', 'React'], ['typescript', 'TypeScript'],
+  ['postgresql', 'PostgreSQL'], ['mysql', 'MySQL'],
   ['redis', 'Redis'], ['docker', 'Docker'], ['kubernetes', 'Kubernetes'], ['aws', 'AWS'],
   ['terraform', 'Terraform'], ['linux', 'Linux'], ['kafka', 'Kafka'], ['git', 'Git'],
 ];
@@ -366,9 +367,9 @@ const SOCIAL = [
 
 const README = `# Eduardo Lafaiety
 
-**Engenheiro de software · Backend · Cloud**
+**Desenvolvedor Full Stack**
 
-Desenvolvo microsserviços em Java com Spring Boot e trabalho com modelagem de dados. Atualmente, estudo automação de deploy na AWS e orquestração de contêineres com Kubernetes.
+Desenvolvo APIs com Python e FastAPI e interfaces com React e TypeScript. Também trabalho com modelagem de dados. Atualmente, estudo automação de deploy na AWS e orquestração de contêineres com Kubernetes.
 
 ## Tecnologias
 
