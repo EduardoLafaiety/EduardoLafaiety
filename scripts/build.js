@@ -6,7 +6,6 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const ASSETS = path.join(ROOT, 'assets');
 const ICONS = path.join(ASSETS, 'icons');
-const USER = 'EduardoLafaiety';
 
 // ───────────────────────── 5x7 pixel font for headers ─────────────────────────
 const FONT = {
@@ -353,30 +352,34 @@ function icon(rows) {
 }
 
 // ───────────────────────── README ─────────────────────────
-const STACK = [
-  ['java', 'Java'], ['spring', 'Spring'], ['postgresql', 'PostgreSQL'], ['mysql', 'MySQL'],
-  ['redis', 'Redis'], ['docker', 'Docker'], ['kubernetes', 'Kubernetes'], ['aws', 'AWS'],
-  ['terraform', 'Terraform'], ['linux', 'Linux'], ['kafka', 'Kafka'], ['git', 'Git'],
-];
-const SOCIAL = [
-  ['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/eduardolafaiety/'],
-  ['github', 'GitHub', `https://github.com/${USER}`],
-  ['email', 'Email', 'mailto:deveducontato@gmail.com'],
-];
-
 const README = `# Eduardo Lafaiety
 
 **Engenheiro de software · Backend · Cloud**
 
-Desenvolvo microsserviços em Java com Spring Boot e trabalho com modelagem de dados. Atualmente, estudo automação de deploy na AWS e orquestração de contêineres com Kubernetes.
+Desenvolvo APIs e aplicações web com foco em backend e modelagem de dados. Trabalho com Java e Spring Boot e já publiquei um produto por assinatura com Node.js, TypeScript e PostgreSQL. Atualmente, estudo automação de deploy na AWS e orquestração de contêineres com Kubernetes.
+
+## Projetos em destaque
+
+### [Basketball Practice](https://basketballpractice.com.br/)
+
+Criei e publiquei uma plataforma de treinos de basquete por assinatura. O atleta planeja a rotina semanal, executa sessões guiadas em 3D e acompanha o desempenho. Sessões preparadas podem continuar offline e sincronizar os resultados quando a conexão volta.
+
+PWA com React, TypeScript e Three.js no Cloudflare Pages, API REST com Node.js e Express no Render e PostgreSQL no Neon. Integrei o checkout do Mercado Pago e automatizei testes com Vitest e Playwright.
+
+### [FinTrack](https://github.com/EduardoLafaiety/FinTrack)
+
+Aplicação de gestão financeira pessoal com demonstração interativa em 3D, desenvolvida com React, TypeScript e Three.js.
 
 ## Tecnologias
 
-${STACK.map(([, name]) => `\`${name}\``).join(' · ')}
+- **Backend e dados** · Java, Spring Boot, Node.js, Express, PostgreSQL, MySQL, Redis e Kafka
+- **Frontend** · TypeScript, React, Vite e Three.js
+- **Entrega e testes** · Docker, Linux, Git, GitHub Actions, Vitest e Playwright
+- **Em estudo** · AWS, Kubernetes e Terraform
 
 ## Contato
 
-${SOCIAL.map(([, label, href]) => `[${label}](${href})`).join(' · ')}
+[LinkedIn](https://www.linkedin.com/in/eduardolafaietylopes/) · [E-mail](mailto:deveducontato@gmail.com)
 `;
 
 fs.mkdirSync(ICONS, { recursive: true });
